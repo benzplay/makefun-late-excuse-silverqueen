@@ -15,6 +15,10 @@ def validate(candidate):
         raise SystemExit("trim the joke before telling it")
     if len(candidate.splitlines()) != 1:
         raise SystemExit("a late excuse gets exactly one line")
+    if any(ord(char) < 32 for char in candidate):
+        raise SystemExit("no control characters in the excuse")
+    if "  " in candidate:
+        raise SystemExit("single spaces only, the toddler insists")
     if not 1 <= len(candidate) <= MAX_CHARS:
         raise SystemExit("the gate is 1 to 140 characters")
     return candidate
